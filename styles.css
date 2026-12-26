@@ -1,0 +1,128 @@
+/* FREE FOREVER. Forever Design System colours, Ubuntu type. */
+@font-face{font-family:"Ubuntu";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/Ubuntu-R.ttf") format("truetype")}
+@font-face{font-family:"Ubuntu";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/Ubuntu-B.ttf") format("truetype")}
+
+:root{
+  --page-bg:#dce2e6; --surface:#ffffff; --ink:#333333; --label:#5C6878;
+  --navy:#0B1F3A; --deep:#16305A; --hairline:#284A7A; --blue:#1A70CA;
+  --sky:#8DB8EE; --mist:#D5E0EE; --gold:#F2B705; --line:rgba(0,0,0,.15);
+  --sans:"Ubuntu","Helvetica Neue",sans-serif;
+  --gutter:16px; --column:640px; --r:6px; --r-sm:4px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page-bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue);text-underline-offset:2px}
+a:focus-visible,.skip:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:2px}
+.night a:focus-visible,.skip:focus-visible{outline-color:var(--gold)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--navy);padding:8px 12px;z-index:5}
+.skip:focus{left:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--gutter)}
+.col{max-width:var(--column)}
+
+/* Night sky */
+.night{position:relative;overflow:hidden;background:var(--navy);color:var(--mist)}
+.night::before,.night::after{content:"";position:absolute;inset:-840px 0 0 0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.75) 1.4px,transparent 1.8px),radial-gradient(circle,rgba(213,224,238,.5) 1px,transparent 1.4px);
+  background-size:120px 120px,70px 70px;background-position:0 0,35px 20px;animation:snow-a 4.9s ease-out forwards}
+.night::after{background-size:190px 190px;background-position:60px 40px;opacity:.6;animation:snow-b 4.9s ease-out forwards}
+/* The snow falls once and settles within five seconds (WCAG 2.2.2). */
+@keyframes snow-a{to{transform:translateY(110px)}}
+@keyframes snow-b{to{transform:translateY(70px)}}
+.night > *{position:relative;z-index:1}
+
+.top{display:flex;align-items:center;gap:12px;padding-top:20px;padding-bottom:8px}
+.top img{width:44px;height:44px}
+.top .domain{font-size:15px;color:var(--mist)}
+
+.hero{display:grid;gap:8px;padding-top:24px;padding-bottom:0}
+.hero h1{margin:0;font-size:clamp(40px,9vw,76px);line-height:1.02;letter-spacing:-.02em;color:#fff;font-weight:700;max-width:12ch}
+.hero .lead{margin:16px 0 0;font-size:20px;color:var(--mist);max-width:34ch}
+.hero .lead + .lead{margin-top:8px}
+.hero .fromto{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--mist);max-width:46ch;text-wrap:balance}
+.hero .fromto a{color:#fff;font-weight:700;display:inline-block;padding:2px 0}
+.tag{display:inline-block;margin-top:20px;background:var(--gold);color:var(--navy);padding:6px 14px 6px 22px;font-size:15px;line-height:1.4;border-radius:var(--r-sm);position:relative;transform:rotate(-2deg);transform-origin:left center}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--navy)}
+
+/* Tree */
+.scene{position:relative;margin:24px auto 0;width:min(320px,86vw)}
+.scene .topper{position:absolute;left:50%;top:9%;width:15%;transform:translateX(-50%);animation:twinkle 2.4s ease-in-out 2}
+@keyframes twinkle{50%{opacity:.7;transform:translateX(-50%) scale(.92)}}
+.scene svg{width:100%;height:auto}
+.ground{height:28px;background:var(--page-bg);border-radius:50% 50% 0 0/100% 100% 0 0;margin-top:-14px}
+
+@media (min-width:860px){
+  .hero{grid-template-columns:1.2fr 1fr;align-items:end;gap:32px;padding-top:40px}
+  .scene{margin:0;width:100%;max-width:360px;justify-self:end}
+}
+
+/* Shelves */
+main.wrap{padding-bottom:56px}
+.shelf{margin-top:32px}
+.shelf h2{margin:0;font-size:clamp(28px,5vw,38px);line-height:1.15;color:var(--navy)}
+.shelf .note{margin:6px 0 0;font-size:16px;color:var(--ink)}
+.gifts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.gift{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 16px 16px;display:flex;flex-direction:column}
+.gift h3{margin:14px 0 0;font-size:21px;line-height:1.2;color:var(--navy)}
+.gift .sub{margin:2px 0 0;font-size:15px;color:var(--label)}
+.about{font-size:16px;line-height:1.5}
+.about p{margin:10px 0 0}
+.about h4{margin:16px 0 0;font-size:16px;line-height:1.3;color:var(--navy)}
+.about ul{margin:6px 0 0;padding-left:20px}
+.about li{margin-top:4px}
+.about code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.9em;background:rgba(11,31,58,.06);padding:1px 4px;border-radius:3px}
+.gift .kind{margin:10px 0 0;font-size:14px;color:var(--label)}
+.links{list-style:none;margin:auto 0 0;padding:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px}
+.links a{display:inline-block;padding:4px 0}
+
+/* The box drawing */
+.box{position:relative;width:150px;height:96px;margin:26px 0 0 4px}
+.box .body{position:absolute;left:6%;right:6%;bottom:0;height:62px;border-radius:2px;background:var(--wrap,var(--blue))}
+.box .lid{position:absolute;left:2%;right:2%;bottom:58px;height:20px;border-radius:2px;background:var(--wrap,var(--blue));filter:brightness(1.08)}
+.box .body::before,.box .lid::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:14px;margin-left:-7px;background:var(--ribbon,var(--gold))}
+.box .body::after{content:"";position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;background:var(--ribbon,var(--gold))}
+.box .bow{position:absolute;left:50%;bottom:74px;width:46px;height:24px;margin-left:-23px;color:var(--ribbon,var(--gold))}
+.box .peek{position:absolute;left:50%;bottom:54px;width:34px;margin-left:-17px;opacity:0;z-index:1}
+.w1{--wrap:var(--blue);--ribbon:var(--gold)}
+.w2{--wrap:var(--navy);--ribbon:var(--gold)}
+.w3{--wrap:var(--gold);--ribbon:var(--navy)}
+.w4{--wrap:var(--hairline);--ribbon:var(--mist)}
+
+/* Open presents: lid off, star out */
+.open .box .lid{transform:translate(46px,-22px) rotate(16deg)}
+.open .box .bow{transform:translate(52px,-20px) rotate(16deg)}
+.open .box .peek{opacity:1}
+.open .box .body{background:linear-gradient(var(--deep),var(--deep)) top/100% 10px no-repeat,var(--wrap,var(--blue))}
+
+/* Footer */
+.foot{padding:40px 0 48px}
+.foot p{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--mist)}
+.foot .big{font-size:20px;color:#fff}
+.foot a{color:var(--sky)}
+.foot .small{font-size:14px}
+.foot .small a,.lost a{display:inline-block;padding:4px 0}
+.foot .credit{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.foot .credit img{width:44px;height:44px;flex:none}
+.foot ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px}
+.foot ul a{display:inline-block;padding:4px 0}
+
+/* 404 */
+.lost{padding:24px 0 64px}
+.lost h1{margin:0;font-size:clamp(36px,8vw,64px);line-height:1.05;color:#fff;max-width:14ch}
+.lost p{font-size:20px;max-width:34ch}
+.lost a{color:var(--sky)}
+
+@media (prefers-reduced-motion:reduce){
+  .night::before,.night::after,.scene .topper{animation:none}
+}
+.nf{background:var(--navy)}
+@media print{
+  .night,.nf{background:none;color:#000}
+  .night::before,.night::after,.scene,.box{display:none}
+  .hero h1,.lost h1,.foot .big,.hero .lead,.hero .fromto,.hero .fromto a,.top .domain,.foot p{color:#000}
+  .foot a,.lost a{color:var(--blue)}
+  .gift{break-inside:avoid}
+  .top img,.credit img{filter:brightness(0)}
+}
